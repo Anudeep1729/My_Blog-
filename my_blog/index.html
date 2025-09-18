@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Anudeep's Portfolio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+        /* General Styles and Variables */
+        :root {
+            --primary-color: #007bff; /* A nice, professional blue */
+            --secondary-color: #e9ecef;
+            --accent-color: #ffc107; /* A more subtle accent */
+            --dark-color: #212529;
+            --light-color: #f8f9fa;
+            --font-poppins: 'Poppins', sans-serif;
+        }
+
+        body {
+            margin: 0;
+            font-family: var(--font-poppins);
+            background-color: var(--light-color);
+            color: var(--dark-color);
+            line-height: 1.6;
+        }
+
+        /* Reusable Components */
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 2rem;
+            color: var(--primary-color);
+        }
+
+        .card {
+            background: #fff;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            margin-bottom: 1.5rem;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
+        }
+
+        /* Header & Navigation */
+        .main-header {
+            background: var(--dark-color);
+            color: #fff;
+            padding: 2rem 0;
+            text-align: center;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
+        }
+
+        .main-header h1 {
+            margin: 0;
+            font-size: 3rem;
+        }
+
+        .main-header p {
+            font-size: 1.2rem;
+            margin-top: 0.5rem;
+            font-weight: 300;
+        }
+
+        .main-nav {
+            background: var(--primary-color);
+            padding: 0.8rem 0;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+
+        .main-nav .container {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+        }
+
+        .main-nav a {
+            color: #fff;
+            text-decoration: none;
+            font-weight: 500;
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+            transition: background-color 0.3s ease;
+        }
+
+        .main-nav a:hover {
+            background-color: rgba(255, 255, 255, 0.2);
+        }
+
+        /* Profile & About Section */
+        .profile-container {
+            text-align: center;
+            margin: 3rem 0;
+        }
+        
+        .profile-pic img {
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 5px solid var(--accent-color);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+        }
+        
+        .about-section {
+            text-align: center;
+            padding: 3rem 0;
+        }
+
+        /* Main Content Grid */
+        .main-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        /* List Styling */
+        .card ul {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .card li {
+            background: var(--secondary-color);
+            padding: 12px;
+            margin-bottom: 10px;
+            border-radius: 8px;
+            font-size: 0.95rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .card li i {
+            color: var(--primary-color);
+        }
+
+        /* Contact Form */
+        .contact form {
+            display: grid;
+            gap: 1.5rem;
+        }
+        
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .contact form input,
+        .contact form textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            font-family: inherit;
+        }
+        
+        .contact form button {
+            background: var(--primary-color);
+            color: #fff;
+            border: none;
+            padding: 15px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 600;
+            transition: background-color 0.3s ease;
+        }
+        
+        .contact form button:hover {
+            background: #0056b3;
+        }
+        
+        .social-links {
+            margin-top: 1.5rem;
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+        }
+        
+        .social-links a {
+            color: var(--dark-color);
+            font-size: 1.5rem;
+            transition: color 0.3s ease;
+        }
+        
+        .social-links a:hover {
+            color: var(--primary-color);
+        }
+
+        /* Footer */
+        .main-footer {
+            text-align: center;
+            background: var(--dark-color);
+            color: #fff;
+            padding: 1.5rem 0;
+            margin-top: 3rem;
+        }
+
+        /* Floating WhatsApp Button */
+        .whatsapp-float {
+            position: fixed;
+            width: 60px;
+            height: 60px;
+            bottom: 30px;
+            right: 30px;
+            background-color: #25D366;
+            color: #fff;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 30px;
+            text-decoration: none;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+            transition: transform 0.3s ease;
+        }
+        
+        .whatsapp-float:hover {
+            transform: scale(1.1);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .section-title {
+                font-size: 2rem;
+            }
+            
+            .main-header h1 {
+                font-size: 2.5rem;
+            }
+            
+            .main-nav .container {
+                flex-direction: column;
+                gap: 0.5rem;
+            }
+            
+            .main-nav a {
+                padding: 0.5rem;
+            }
+
+            .main-content {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="main-header">
+        <div class="container">
+            <h1>S. Anudeep</h1>
+            <p>Website Designer</p>
+        </div>
+    </header>
+
+    <nav class="main-nav">
+        <div class="container">
+            <a href="#about">About</a>
+            <a href="#education">Education</a>
+            <a href="#skills">Skills</a>
+            <a href="#projects">Projects</a>
+            <a href="#contact">Contact</a>
+        </div>
+    </nav>
+
+    <main class="container">
+        <section id="about" class="about-section">
+            <div class="profile-container">
+                <div class="profile-pic">
+                    <img src="my_blog/images/anudeep.jpg" alt="Anudeep's Profile Photo">
+                </div>
+            </div>
+            <div class="card">
+                <h2 class="section-title">About Me</h2>
+                <p>Hello! I'm S. Anudeep, a passionate full stack developer and data analyst. I'm dedicated to creating real-world solutions and sharing my knowledge through hands-on projects. My journey is focused on bridging the gap between design and functionality to build intuitive and effective digital experiences.</p>
+            </div>
+        </section>
+        
+        <div class="main-content">
+            <section id="education" class="card">
+                <h2><i class="fas fa-graduation-cap"></i> Education</h2>
+                <ul>
+                    <li><strong>B.Tech in Computer Science and Engineering</strong><br>SR University (2022 - 2025)</li>
+                    <li><strong>Polytechnic in Electronics and Communication Engineering</strong><br>VMR Polytechnic College (2019 - 2022)</li>
+                    <li><strong>Secondary School Education</strong><br>Ideal High School (2018 - 2019)</li>
+                </ul>
+            </section>
+            
+            <section id="skills" class="card">
+                <h2><i class="fas fa-code"></i> Technical Skills</h2>
+                <ul>
+                    <li><i class="fab fa-html5"></i> HTML, CSS, JavaScript</li>
+                    <li><i class="fas fa-chart-line"></i> Power BI, MS Excel, MuleSoft</li>
+                    <li><i class="fas fa-cogs"></i> Problem Solving & Data Structures</li>
+                </ul>
+            </section>
+            
+            <section id="projects" class="card">
+                <h2><i class="fas fa-project-diagram"></i> Projects</h2>
+                <ul>
+                    <li><i class="fas fa-database"></i> Data Analysis Project: Analyzed a dataset to study the impact of ChatGPT on the job market using Power BI.</li>
+                    <li><i class="fas fa-globe"></i> Dynamic Websites: Developed and designed responsive, dynamic websites from concept to deployment.</li>
+                    <li><i class="fas fa-plug"></i> MuleSoft API Integration: Implemented real-time API use cases to demonstrate seamless data flow and integration.</li>
+                </ul>
+            </section>
+        </div>
+        
+        <section id="contact" class="card contact">
+            <h2 class="section-title">Get in Touch</h2>
+            <form>
+                <div class="form-group">
+                    <label for="name">Name</label>
+                    <input type="text" id="name" name="name" placeholder="Your Name" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" name="email" placeholder="Your Email" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="message">Message</label>
+                    <textarea id="message" name="message" rows="5" placeholder="Your Message" required></textarea>
+                </div>
+                
+                <button type="submit">Send Message</button>
+            </form>
+            <div class="social-links">
+                <a href="mailto:sangemanudeep@gmail.com" title="Email"><i class="fas fa-envelope"></i></a>
+                </div>
+        </section>
+    </main>
+
+    <a href="https://wa.me/918688086404?text=Hi%2C%20I%20visited%20your%20portfolio%20website%20and%20would%20like%20to%20connect!" class="whatsapp-float" target="_blank" title="Chat on WhatsApp">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <footer class="main-footer">
+        <p>© 2025 S. Anudeep. All Rights Reserved.</p>
+    </footer>
+</body>
+</html>
